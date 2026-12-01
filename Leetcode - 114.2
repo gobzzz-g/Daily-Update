@@ -1,0 +1,37 @@
+
+import math
+
+class Solution:
+    def nthUglyNumber(self, n: int, a: int, b: int, c: int) -> int:
+
+        x = math.lcm(a, b)
+        y = math.lcm(b, c)
+        z = math.lcm(c, a)
+        t = math.lcm(a, b, c)
+
+        left = 1
+        right = 2 * 10**9
+
+        while left < right:
+
+            mid = (left + right) // 2
+
+            g = mid // x
+            h = mid // y
+            i = mid // z
+            j = mid // t
+
+            count = (mid // a) + (mid // b) + (mid // c) - g - h - i + j
+
+            if count < n:
+                left = mid + 1
+            else:
+                right = mid
+
+        return left
+
+
+
+
+
+        
