@@ -1,0 +1,60 @@
+class Solution:
+    def smallestStringWithSwaps(self, s: str, pairs: List[List[int]]) -> str:
+        n = len(s)
+        dsu = DSU(n)
+        replacements = defaultdict(list)
+        seen = set()
+
+        for a, b in pairs:
+            dsu.union(a, b)
+        
+        for a, b in pairs:
+            pa, pb = dsu.getParent(a), dsu.getParent(b)
+
+            if a not in seen:
+                heapq.heappush(replacements[pa], s[a])
+                seen.add(a)
+            
+            if b not in seen:
+                heapq.heappush(replacements[pb], s[b])
+                seen.add(b)
+        
+        for i in range(n):
+            if i not in seen:
+                replacements[i].append(s[i])
+        
+        output = []
+
+        for i in range(n):
+            pi = dsu.getParent(i)
+            output.append(heapq.heappop(replacements[pi]))
+        
+        return ''.join(output)
+        
+
+class DSU:
+    def __init__(self, n):
+        self.parents = [i for i in range(n)]
+        self.roots = [0 for _ in range(n)]
+    
+    def getParent(self, root):
+        if root != self.parents[root]:
+            self.parents[root] = self.getParent(self.parents[root])
+        
+        return self.parents[root]
+    
+    def union(self, a, b):
+        pa, pb = self.getParent(a), self.getParent(b)
+
+        if pa == pb:
+            return True
+        
+        if self.roots[pa] > self.roots[pb]:
+            self.parents[pb] = pa
+        elif self.roots[pb] > self.roots[pa]:
+            self.parents[pa] = pb
+        else:
+            self.roots[pa] += 1
+            self.parents[pb] = pa
+
+        return False
