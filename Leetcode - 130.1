@@ -1,0 +1,31 @@
+import heapq
+
+
+class Solution:
+    def minLights(self, lights):
+        '''
+                  0 1 2 3 4
+        lights = [1,0,3,0,1]
+
+        (max(0,i-lights[i]), min(i+lights[i], len(lights - 1)))
+        
+        '''
+        lh = []
+
+        for index in range(len(lights)):
+            if lights[index]:
+                heapq.heappush(lh, [max(0, index - lights[index]), min(index + lights[index], len(lights) - 1)])
+
+        i = 0
+        t = 0
+        while i < len(lights):
+            while(lh and i>lh[0][1]):
+                heapq.heappop(lh)
+            
+            if lights[i] == 0:
+                if not lh or i < lh[0][0]:
+                    i += 2
+                    t += 1
+            i += 1
+        
+        return t
