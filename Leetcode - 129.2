@@ -1,0 +1,48 @@
+class Solution:
+    def maxProfit(self, n: int, edges: list[list[int]], score: list[int]) -> int:
+
+        if not edges:
+            return sum( i*s for i,s in enumerate(sorted(score),1))
+
+        prereq = [set() for _ in range(n)]
+
+        for u, v in edges:
+            prereq[v].add(u)
+
+        visited = set()
+        dp = {}
+       
+        def solve():
+
+            if len(visited) == n:
+                return 0
+
+            state = frozenset(visited)
+
+            if state in dp:
+                return dp[state]
+
+            position = len(visited) + 1
+            ans = 0
+
+            for i in range(n):
+
+                if i in visited:
+                    continue
+
+                if not prereq[i].issubset(visited):
+                    continue
+
+                visited.add(i)
+
+                profit = score[i] * position
+
+                ans = max(ans, profit + solve())
+
+                visited.remove(i)
+
+            dp[state] = ans
+
+            return ans
+
+        return solve()
