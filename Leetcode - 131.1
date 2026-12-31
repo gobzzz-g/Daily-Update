@@ -1,0 +1,8 @@
+class Solution:
+    def findCenter(self, edges: list[list[int]]) -> int:
+        first = second = -1
+        for x, y in edges:
+            if x == first or y == first: return first
+            elif x == second or y == second: return second
+            first, second = x, y
+        return -1
